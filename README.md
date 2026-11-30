@@ -158,4 +158,18 @@ Các cặp đã kiểm: [pairs_baseline.png](C/evidence/pairs_baseline.png) · [
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+**Phân công (chia đều 5 thành viên, mỗi người khoảng 20%):**
+
+| Thành viên | MSSV | Phụ trách | Sản phẩm |
+| --- | --- | --- | --- |
+| Nguyễn Thị Hồng Hạnh | 2A202603272 | Nghiên cứu, đặt vấn đề, thiết kế protocol: chọn Baseline/Proposed, định nghĩa mẫu khó `H2_ge3_occluded`, quy tắc kiểm cặp Top-15 | Mục *Vấn đề và nghiên cứu*, `submission.json` (`protocol`) |
+| Lâm Hoài Kim Ngân | 2A202603305 | Dữ liệu và quyền sử dụng: lấy 300 ảnh từ 10 drive KITTI Raw, kiểm license, tính checksum, quản lý repo và README | `data_manifest.csv`, mục *Dữ liệu và quyền sử dụng*, `.gitignore` |
+| Đặng Gia Tuấn | 2A202603067 | Cài đặt chọn mẫu mù nhãn: embedding DINOv2, điểm bất định YOLOv8n, KMeans `K=20`, `seed=16` | `run_selection.py`, `outputs/blind_*.csv` |
+| Tạ Ngọc Huyền Trang | 2A202603251 | Mở nhãn sau khi chốt danh sách, kiểm bằng mắt mẫu khó và cặp gần trùng, tính 3 chỉ số so sánh | `populate_evidence.py`, `evidence/selected.csv`, `evidence/pairs.csv`, bảng *Đối chứng và kết quả* |
+| Hoàng Minh Hải | 2A202603275 | Trực quan hóa và phân tích lỗi: vẽ lưới ảnh và các cặp đã kiểm, phân tích ca sai, đề xuất bước tiếp theo | `build_visuals.py`, `evidence/*.png`, mục *Phân tích lỗi và bước tiếp theo* |
+
+**Bước đã demo:** chạy lại `python run_selection.py` trong thư mục `C/` với `K=20` và `seed=16`. Sau đó so `outputs/blind_selected.csv` với `evidence/selected.csv`: hai danh sách 20 ảnh của mỗi cách trùng khớp, chứng tỏ bước chọn tất định và không đọc nhãn.
+
+**Giải thích một ca sai (Ca sai 1):** Proposed chọn cả `img-205` và `img-207` của `drive_0032`. Hai ảnh cách nhau 23 frame và gần như giống nhau, nhưng KMeans đặt chúng vào hai cụm khác nhau (17 và 2). Vì mỗi cụm lấy 1 ảnh nên cả hai đều được chọn. Cả hai đều không phải mẫu khó, nên 2/20 suất bị lãng phí. Cách sửa là lọc gần trùng sau khi chọn (bước tiếp theo số 1).
+
+**Thử thách bổ sung:** không thực hiện.
