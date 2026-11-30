@@ -1,0 +1,18 @@
+# Data (không đẩy lên git)
+C/data/
+
+# Large binary files
+*.npy
+*.pt
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
