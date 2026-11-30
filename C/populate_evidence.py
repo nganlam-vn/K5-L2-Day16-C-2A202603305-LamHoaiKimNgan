@@ -77,7 +77,7 @@ def main() -> None:
                 "rights_status": "allowed",
                 "approved_use": "lab",
                 "rights_checked_on": "2026-11-30",
-                "rights_checked_by": "Group-C",
+                "rights_checked_by": "2A202603305",
                 "share_allowed": "yes",
                 "transformations": "subset_pool_png",
                 "checksum": sha256,
