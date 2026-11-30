@@ -137,9 +137,9 @@ Baseline dồn 16/20 ảnh vào `drive_0051` (3 ảnh ở `drive_0023`, 1 ảnh 
 
 | Baseline (Uncertainty-only) | Proposed (Cụm + bất định) |
 | --- | --- |
-| ![Baseline grid](evidence/grid_baseline.png) | ![Proposed grid](evidence/grid_proposed.png) |
+| ![Baseline grid](C/evidence/grid_baseline.png) | ![Proposed grid](C/evidence/grid_proposed.png) |
 
-Các cặp đã kiểm: [pairs_baseline.png](evidence/pairs_baseline.png) · [pairs_proposed.png](evidence/pairs_proposed.png).
+Các cặp đã kiểm: [pairs_baseline.png](C/evidence/pairs_baseline.png) · [pairs_proposed.png](C/evidence/pairs_proposed.png).
 
 ### Phân tích lỗi và bước tiếp theo
 
